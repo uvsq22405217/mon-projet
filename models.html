@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CTI — Modèles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="models">
+  <header>
+    <h1>Visualisation interactive — Cyber Threat Intelligence</h1>
+    <p class="subtitle">Étape 2 — Exécution des modèles (traitement)</p>
+    <nav class="topnav">
+      <a href="index.html">Sources</a>
+      <a class="active" href="models.html">Modèles</a>
+      <a href="intelligence.html">Intelligence</a>
+      <a href="actions.html">Actions</a>
+    </nav>
+    <div class="progress-wrapper">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="timeline" id="timeline">
+        <div class="step" data-step="1"><span>1</span><p>Collecte</p></div>
+        <div class="step" data-step="2"><span>2</span><p>Traitement</p></div>
+        <div class="step" data-step="3"><span>3</span><p>Intelligence</p></div>
+        <div class="step" data-step="4"><span>4</span><p>Actions</p></div>
+      </div>
+      <div id="progressLabel" class="progress-label">Progression: 0%</div>
+    </div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel models top">
+      <h2>Modèles (processing)</h2>
+      <div id="models-area" class="models-area">
+        <div class="models-prompt">Chargez des données depuis la page Sources puis exécutez les modèles.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="controls">
+      <button id="runModelsBtn" class="main-btn">Exécuter les modèles</button>
+      <button id="resetBtn" class="main-btn ghost">Réinitialiser</button>
+    </div>
+    <p class="credits">Données fictives — démonstration</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

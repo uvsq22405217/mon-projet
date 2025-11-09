@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Démo CTI interactive</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Petit mémo: le site est autonome. Ouvrir index.html dans un navigateur pour la démo. -->
+</head>
+<body data-page="sources">
+  <header>
+    <h1>Visualisation interactive — Cyber Threat Intelligence</h1>
+    <p class="subtitle">Site de démonstration en français pour présentation (10 minutes)</p>
+    <nav class="topnav">
+      <a class="active" href="index.html">Sources</a>
+      <a href="models.html">Modèles</a>
+      <a href="intelligence.html">Intelligence</a>
+      <a href="actions.html">Actions</a>
+    </nav>
+    <div class="progress-wrapper">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="timeline" id="timeline">
+        <div class="step" data-step="1"><span>1</span><p>Collecte</p></div>
+        <div class="step" data-step="2"><span>2</span><p>Traitement</p></div>
+        <div class="step" data-step="3"><span>3</span><p>Intelligence</p></div>
+        <div class="step" data-step="4"><span>4</span><p>Actions</p></div>
+      </div>
+      <div id="progressLabel" class="progress-label">Progression: 0%</div>
+    </div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel sources top">
+      <h2>Sources</h2>
+      <div class="source-row">
+        <div class="source" id="logs">
+          <button class="source-btn" data-source="logs">📁 Logs</button>
+          <div class="list" id="logs-list"></div>
+        </div>
+        <div class="source" id="osint">
+          <button class="source-btn" data-source="osint">🌐 OSINT</button>
+          <div class="list" id="osint-list"></div>
+        </div>
+        <div class="source" id="feeds">
+          <button class="source-btn" data-source="feeds">⚠️ Threat Feeds</button>
+          <div class="list" id="feeds-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="controls">
+      <button id="collectBtn" class="main-btn">Collecter les données</button>
+      <button id="resetBtn" class="main-btn ghost">Réinitialiser</button>
+    </div>
+    <p class="credits">Démonstration local — données fictives pour usage pédagogique</p>
+  </footer>
+
+  <!-- Zone de notifications toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CTI — Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="intelligence">
+  <header>
+    <h1>Visualisation interactive — Cyber Threat Intelligence</h1>
+    <p class="subtitle">Étape 3 — Génération de l'intelligence</p>
+    <nav class="topnav">
+      <a href="index.html">Sources</a>
+      <a href="models.html">Modèles</a>
+      <a class="active" href="intelligence.html">Intelligence</a>
+      <a href="actions.html">Actions</a>
+    </nav>
+    <div class="progress-wrapper">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="timeline" id="timeline">
+        <div class="step" data-step="1"><span>1</span><p>Collecte</p></div>
+        <div class="step" data-step="2"><span>2</span><p>Traitement</p></div>
+        <div class="step" data-step="3"><span>3</span><p>Intelligence</p></div>
+        <div class="step" data-step="4"><span>4</span><p>Actions</p></div>
+      </div>
+      <div id="progressLabel" class="progress-label">Progression: 0%</div>
+    </div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel intelligence top">
+      <h2>Intelligence</h2>
+      <div id="intel-area" class="intel-area">
+        <div class="intel-prompt">Exécutez d'abord les modèles puis générez l'intelligence.</div>
+      </div>
+      <div class="chart">
+        <canvas id="chart" width="300" height="140"></canvas>
+        <p class="chart-label">Attaques par type</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="controls">
+      <button id="genIntelBtn" class="main-btn">Générer l'intelligence</button>
+      <button id="exportBtn" class="main-btn ghost">Exporter JSON</button>
+      <button id="resetBtn" class="main-btn ghost">Réinitialiser</button>
+      <div class="tlp-select">
+        <button type="button" data-tlp="TLP:RED">TLP:RED</button>
+        <button type="button" data-tlp="TLP:AMBER">TLP:AMBER</button>
+        <button type="button" data-tlp="TLP:GREEN">TLP:GREEN</button>
+        <button type="button" data-tlp="TLP:CLEAR">TLP:CLEAR</button>
+      </div>
+    </div>
+    <p class="credits">Données fictives — démonstration</p>
+  </footer>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
